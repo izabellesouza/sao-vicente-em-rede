@@ -15,7 +15,8 @@ export default function Materiais() {
   const { nome } = usePerfis();
   const { dados: campanhas } = useTabela<Campanha>('campanhas');
   const { dados: materiais } = useTabela<Material>('materiais');
-  const [campanhaId, setCampanhaId] = useState(new URLSearchParams(window.location.search).get('c') || 'todas');
+  const origem = new URLSearchParams(window.location.search).get('c');
+  const [campanhaId, setCampanhaId] = useState(origem || 'todas');
   const [status, setStatus] = useState('todos');
   const [novo, setNovo] = useState(false);
 
@@ -26,6 +27,11 @@ export default function Materiais() {
 
   return (
     <>
+          {origem && (
+        <Link to={`/organizador/campanhas/${origem}`} className="link-seta voltar">
+          <Icone nome="arrow-left" tamanho={16} /> {camp(origem)?.titulo || 'Voltar à campanha'}
+        </Link>
+      )}
       <TituloPagina titulo="Materiais" texto={`Arquivos, versões e aprovações${campanhaId !== 'todas' ? ` da campanha ${camp(campanhaId)?.titulo || ''}` : ' das campanhas'}.`}>
         {pode.enviarMaterial(perfil) && <button type="button" className="btn btn--primario" onClick={() => setNovo(true)}>Enviar material <Icone nome="upload" /></button>}
       </TituloPagina>

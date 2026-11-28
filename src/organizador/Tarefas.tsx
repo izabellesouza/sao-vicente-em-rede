@@ -1,5 +1,6 @@
 // Quadro de tarefas (A fazer → Em andamento → Em revisão → Concluído).
 import { useState, type FormEvent } from 'react';
+import { Link } from '../lib/router';
 import { Icone } from '../lib/icons';
 import { pode, useAuth } from '../lib/auth';
 import { atualizar, inserir, remover } from '../lib/backend';
@@ -47,6 +48,11 @@ export default function Tarefas() {
 
   return (
     <>
+            {inicial !== 'todas' && (
+        <Link to={`/organizador/campanhas/${inicial}`} className="link-seta voltar">
+          <Icone nome="arrow-left" tamanho={16} /> {tituloCampanha(inicial) || 'Voltar à campanha'}
+        </Link>
+      )}
       <TituloPagina titulo="Quadro de tarefas" texto={campanhaId === 'todas' ? 'Acompanhe o fluxo de trabalho da equipe.' : `${tituloCampanha(campanhaId)} • Acompanhe o fluxo de trabalho da equipe.`}>
         {podeCriar && (
           <button type="button" className="btn btn--primario" onClick={() => setEditando({ campanha_id: campanhaId !== 'todas' ? campanhaId : ativas[0]?.id, prioridade: 'media', status: 'a_fazer', etapa: 'producao', titulo: '', descricao: '', prazo: '', responsavel_id: '' })}>
