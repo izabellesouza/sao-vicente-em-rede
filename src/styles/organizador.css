@@ -19,7 +19,9 @@
 .org-lateral nav a.ativo { background: var(--marinho-2); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
 .contador { margin-left: auto; min-width: 22px; height: 22px; border-radius: 999px; background: var(--coral-escuro); color: #fff; font-size: .75rem; display: grid; place-items: center; padding: 0 6px; }
 .org-lateral__usuario { display: flex; align-items: center; gap: 12px; padding: 14px 6px 0; border-top: 1px solid rgba(255, 255, 255, .1); }
-.org-lateral__usuario > div { flex: 1; min-width: 0; }
+.org-lateral__usuario > div, .org-lateral__perfil { flex: 1; min-width: 0; text-decoration: none; }
+.org-lateral__perfil strong { line-height: 1.25; overflow-wrap: anywhere; }
+.org-lateral__perfil:hover strong { text-decoration: underline; }
 .org-lateral__usuario strong { display: block; color: #fff; font-size: .95rem; }
 .org-lateral__usuario small { color: #9dbccc; font-size: .78rem; }
 .org-lateral__usuario .btn-icone { color: #c7d8e2; }
@@ -310,6 +312,7 @@
 .cartao-perfil > div { display: grid; gap: 6px; justify-items: start; }
 .cartao-perfil b { color: var(--titulo); }
 .cartao-perfil small { color: var(--texto-suave); font-size: .78rem; line-height: 1.4; }
+.acoes-linha { display: inline-flex; gap: 8px; flex-wrap: wrap; }
 .lista-formas { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
 .lista-formas li { display: flex; gap: 14px; align-items: center; border: 1px solid #e6eef1; border-radius: 12px; padding: 14px; }
 .lista-formas li > span:first-child { flex: 1; min-width: 0; display: grid; }

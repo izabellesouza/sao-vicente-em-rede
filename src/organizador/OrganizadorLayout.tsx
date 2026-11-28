@@ -28,6 +28,7 @@ export default function OrganizadorLayout({ titulo, children }: { titulo: string
   const [menuAberto, setMenuAberto] = useState(false);
   const cfg = useConfig();
   const { dados: materiais } = useTabela<Material>('materiais', { status: 'aguardando_aprovacao' });
+  const { mapa } = usePerfis();
 
   useEffect(() => {
     if (!carregando && !perfil) navigate('/organizador/login');
@@ -37,6 +38,8 @@ export default function OrganizadorLayout({ titulo, children }: { titulo: string
   if (carregando || !perfil) return <Carregando />;
 
   const pendentesAprovacao = materiais.length;
+  // Usa o nome mais recente do banco (atualiza na hora quando a pessoa edita o próprio perfil).
+  const nomeAtual = mapa.get(perfil.id)?.nome || perfil.nome;
 
   return (
     <div className="org">
@@ -61,11 +64,11 @@ export default function OrganizadorLayout({ titulo, children }: { titulo: string
           })}
         </nav>
         <div className="org-lateral__usuario">
-          <Avatar nome={perfil.nome} tamanho={40} />
-          <div>
-            <strong>{perfil.nome.split(' ')[0]}</strong>
+          <Avatar nome={nomeAtual} tamanho={40} />
+          <Link to="/organizador/usuarios" className="org-lateral__perfil" title="Editar meu perfil">
+            <strong>{nomeAtual}</strong>
             <small>{FUNCOES[perfil.funcao].rotulo}</small>
-          </div>
+          </Link>
           <button type="button" className="btn-icone" onClick={() => sair().then(() => navigate('/organizador/login'))} aria-label="Sair">
             <Icone nome="logout" />
           </button>
@@ -85,7 +88,7 @@ export default function OrganizadorLayout({ titulo, children }: { titulo: string
           <div className="org-topo__acoes">
             <Link to="/portal" className="btn btn--suave btn--pequeno"><Icone nome="globe" /> <span className="some-movel">Ver portal</span></Link>
             <Notificacoes perfilId={perfil.id} aprovador={pode.aprovar(perfil)} />
-            <Avatar nome={perfil.nome} tamanho={38} />
+            <Avatar nome={nomeAtual} tamanho={38} />
           </div>
         </header>
         {MODO === 'demo' && (
